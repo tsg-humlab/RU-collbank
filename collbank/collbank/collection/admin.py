@@ -13,9 +13,13 @@ import nested_admin
 import copy  # (1) use python copy
 import logging
 
+from collbank.basic.views import user_is_ingroup
 from collbank.collection.models import *
 from collbank.settings import APP_PREFIX
 
+app_user = "RegistryUser"
+app_editor = "RegistryEditor"
+app_moderator = "RegistryModerator"
 
 MAX_IDENTIFIER_LEN = 10
 logger = logging.getLogger(__name__)
@@ -62,7 +66,7 @@ def get_formfield_qs(modelThis, instanceThis, parentName, bNoEmpty = False):
 
 def copy_item(request=None):
     # Check for authentications
-    if not request.user.is_authenticated:
+    if not request.user.is_authenticated or not user_is_ingroup(request, app_editor):
         # Redirect to the home page?
         return redirect(reverse('home'))
     # Get the parameters from the request object

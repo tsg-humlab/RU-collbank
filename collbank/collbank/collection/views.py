@@ -856,26 +856,16 @@ def output(request, collection_id):
 def reload_collbank(request=None):
     """Clear the Apache cache by touching the WSGI file"""
 
-    # Refresh the wsgi script
-    os.utime(WSGI_FILE,None)
-
-    # Use the obj.refresh_from_db() function (since Django 1.8)
-    # NOTE: doesn't really seem to work.
-    #       what does work: add __init__ function to the form that is shown
-    #                       re-load "choices" in this __init__ function
-    #for obj in Collection.objects.all():
-    #    obj.refresh_from_db()
-    #for obj in Language.objects.all():
-    #    obj.refresh_from_db()
-    #for obj in FieldChoice.objects.all():
-    #    obj.refresh_from_db()
-    #for obj in Genre.objects.all():
-    #    obj.refresh_from_db()
-
     # If this is a HTTP request, give an appropriate response
-    if request != None:
+    if request != None and user_is_ingroup(request, app_editor):
+        # Refresh the wsgi script
+        os.utime(WSGI_FILE,None)
+
         from django.shortcuts import render_to_response
+        # At any rate: return to the home page
         return render_to_response('collection/index.html')
+    else:
+        return redirect(reverse("home"))
 
 def subtype_choices(request):
     """Provide the list of subtypes valid for the chosen DCtype-number"""
