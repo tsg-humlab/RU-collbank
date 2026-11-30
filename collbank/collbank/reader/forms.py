@@ -6,6 +6,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.forms.widgets import *
 from collbank.reader.models import SourceInfo, VloItem
+from collbank.basic.widgets import MultipleFileField
 
 
 
@@ -18,8 +19,9 @@ class UploadFileForm(forms.Form):
 class UploadFilesForm(forms.Form):
     """This is for uploading multiple files"""
 
-    files_field = forms.FileField(label="Specify which file(s) should be loaded",
-                                  widget=forms.ClearableFileInput(attrs={'multiple': True}))
+    # files_field = forms.FileField(label="Specify which file(s) should be loaded",
+    #                               widget=forms.ClearableFileInput(attrs={'multiple': True}))
+    files_field = MultipleFileField(label="Specify which file(s) should be loaded")
 
 
 class SourceInfoForm(forms.ModelForm):
